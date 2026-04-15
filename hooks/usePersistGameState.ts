@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { EvaluatedGuess, GameStatus } from "./useGameState";
 
-const STORAGE_KEY = "sanuli-game";
+const STORAGE_KEY = "sanahuijari-game";
 
 export interface PersistedState {
   date: string;
