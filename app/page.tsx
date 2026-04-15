@@ -45,18 +45,18 @@ export default function Home() {
 	};
 
 	return (
-		<div className="flex flex-col justify-center items-center gap-3.5 sm:gap-4 p-8 min-h-screen relative max-w-4xl mx-auto">
+		<div className="flex flex-col justify-center items-center gap-3.5 sm:gap-4 p-2 sm:p-8 pt-14 pb-8 relative max-w-4xl mx-auto">
 			<div className="absolute top-4 right-4">
 				<button
 					type="button"
 					onClick={() => setHelpOpen(true)}
-					className="p-1 flex flex-row text-sm rounded-md items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500 text-black hover:text-gray-700 transition-colors"
+					className="p-1 flex flex-row text-sm rounded-md items-center gap-1.25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500 text-gray-700 hover:text-gray-500 active:text-gray-500 transition-colors"
 				>
 					<Info size={18} /> Ohjeet
 				</button>
 			</div>
 
-			<div className="flex flex-col justify-center items-center gap-2.5 sm:gap-3 mb-1.5 sm:mb-3">
+			<div className="flex flex-col justify-center items-center gap-2 sm:gap-3 mb-1.5 sm:mb-3">
 				{helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
 
 				<h1 className="text-xl sm:text-2xl font-bold uppercase tracking-wider sm:tracking-widest">
