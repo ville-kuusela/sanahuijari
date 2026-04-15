@@ -53,12 +53,12 @@ export default function Keyboard({
 								type="button"
 								onClick={() => handleKey(key)}
 								className={cn(
-									"h-13 rounded font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center",
+									"h-13 rounded font-semibold text-sm transition-colors duration-75 cursor-pointer flex items-center justify-center",
 									"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500",
 									isWide ? "px-3 min-w-18 sm:min-w-16" : "w-full sm:w-10",
 									status
 										? statusStyles[status]
-										: "bg-gray-200 hover:bg-gray-300 active:bg-gray-400 text-black",
+										: "bg-gray-200 hover:bg-gray-300 active:bg-gray-300 text-black",
 								)}
 							>
 								{key === "Poista" ? <Delete size={22} /> : key}

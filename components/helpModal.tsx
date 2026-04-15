@@ -25,7 +25,7 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 						<button
 							onClick={onClose}
 							type="button"
-							className="text-gray-900 hover:text-gray-700 active:text-gray-700 transition-colors text-2xl leading-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
+							className="text-gray-900 hover:text-gray-700 active:text-gray-700 duration-75 transition-colors text-2xl leading-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
 						>
 							<X size={22} />
 						</button>
@@ -70,7 +70,7 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 					</p>
 
 					<button
-						className="bg-gray-200 font-semibold hover:bg-gray-300 active:bg-gray-400 transition-colors p-2 rounded-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
+						className="bg-gray-200 font-semibold hover:bg-gray-300 active:bg-gray-400 transition-colors duration-75 p-2 rounded-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
 						type="button"
 						onClick={onClose}
 					>
