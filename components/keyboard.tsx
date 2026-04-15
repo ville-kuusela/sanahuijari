@@ -49,6 +49,7 @@ export default function Keyboard({
 						return (
 							<button
 								key={key}
+								tabIndex={-1}
 								type="button"
 								onClick={() => handleKey(key)}
 								className={cn(
