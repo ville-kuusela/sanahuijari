@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import type { Metadata } from "next";
 
@@ -14,6 +15,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="fi">
+			<Analytics />
 			<body className="overflow-auto">
 				<div className="bg-linear-to-bl from-emerald-50 via-white to-amber-50">
 					{children}
