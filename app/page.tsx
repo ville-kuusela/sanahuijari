@@ -56,13 +56,13 @@ export default function Home() {
 				</button>
 			</div>
 
-			<div className="flex flex-col justify-center items-center gap-2 sm:gap-3 mb-1.5 sm:mb-3">
-				{helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
+			{helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
 
-				<h1 className="text-xl sm:text-2xl font-bold uppercase tracking-wider sm:tracking-widest">
+			<div className="flex flex-col justify-center items-center gap-1 sm:gap-3 mb-1.5 sm:mb-3">
+				<h1 className="text-2xl sm:text-2xl font-bold uppercase tracking-wider sm:tracking-widest">
 					Sanahuijari
 				</h1>
-				<div className="text-base">Päivän sana {getCurrentDate()}</div>
+				<div className="text-sm">Päivän sana {getCurrentDate()}</div>
 			</div>
 
 			<Rows

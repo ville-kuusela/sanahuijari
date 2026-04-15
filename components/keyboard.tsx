@@ -36,11 +36,11 @@ export default function Keyboard({
 	};
 
 	return (
-		<div className="flex flex-col items-center gap-2 select-none w-full">
+		<div className="flex flex-col items-center gap-1.5 sm:gap-2 select-none w-full">
 			{ROWS.map((row) => (
 				<div
 					key={row.toString()}
-					className="flex flex-row items-center justify-between w-full sm:w-fit px-4 gap-1.5 min-w-xs"
+					className="flex flex-row items-center justify-between w-full sm:w-fit px-2 gap-1.5 sm:gap-1.5 min-w-xs"
 				>
 					{row.map((key) => {
 						const isWide = key === "Arvaa" || key === "Poista";
@@ -53,12 +53,12 @@ export default function Keyboard({
 								type="button"
 								onClick={() => handleKey(key)}
 								className={cn(
-									"h-12 sm:h-13 rounded font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center",
+									"h-13 rounded font-semibold text-sm transition-colors cursor-pointer flex items-center justify-center",
 									"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500",
 									isWide ? "px-3 min-w-18 sm:min-w-16" : "w-full sm:w-10",
 									status
 										? statusStyles[status]
-										: "bg-gray-200 hover:bg-gray-300 text-black",
+										: "bg-gray-200 hover:bg-gray-300 active:bg-gray-400 text-black",
 								)}
 							>
 								{key === "Poista" ? <Delete size={22} /> : key}

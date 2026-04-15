@@ -70,7 +70,7 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 					</p>
 
 					<button
-						className="bg-gray-200 font-semibold hover:bg-gray-300 active:bg-gray-300 transition-colors p-2 rounded-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
+						className="bg-gray-200 font-semibold hover:bg-gray-300 active:bg-gray-400 transition-colors p-2 rounded-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500"
 						type="button"
 						onClick={onClose}
 					>
