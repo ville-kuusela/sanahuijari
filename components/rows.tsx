@@ -56,6 +56,7 @@ export default function Rows({
 								<div key={cell} className="relative">
 									<button
 										type="button"
+										title={`Kirjainruutu (${letter || "tyhjä"})`}
 										tabIndex={evaluated ? undefined : -1}
 										// Only guessed rows are clickable
 										onClick={

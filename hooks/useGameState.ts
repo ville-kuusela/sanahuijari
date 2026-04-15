@@ -1,5 +1,7 @@
 import { MAX_GUESSES, WORD_LENGTH } from "@/constants";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { loadPersistedState, usePersistGameState } from "./usePersistGameState";
+import { allowedWords } from "@/constants/allowedWords";
 
 export type LetterStatus = "correct" | "present" | "absent";
 
@@ -61,8 +63,7 @@ function applyLie(evaluated: EvaluatedGuess[]): { display: EvaluatedGuess[]; lie
 };
 
 interface UseGameStateProps {
-  targetWord: string | null;
-  allowedWords: Set<string>;
+  targetWord: string;
 };
 
 interface ShownMessage {
@@ -70,19 +71,47 @@ interface ShownMessage {
   type?: 'win' | 'loss' | 'warning' | null;
 }
 
-export function useGameState({ targetWord, allowedWords }: UseGameStateProps) {
-  // True evaluations — used only for win/loss detection
-  const [evaluatedGuesses, setEvaluatedGuesses] = useState<EvaluatedGuess[][]>([]);
-  // Display evaluations — one lie per row, used for rendering and keyboard colours
-  const [displayGuesses, setDisplayGuesses] = useState<EvaluatedGuess[][]>([]);
+export function useGameState({ targetWord }: UseGameStateProps) {
+  const winMessage = `Voitit! Sana on ${targetWord.toUpperCase()}.`;
+  const lossMessage = `Oikea sana oli ${targetWord.toUpperCase()}...`;
 
+  const [evaluatedGuesses, setEvaluatedGuesses] = useState<EvaluatedGuess[][]>([]);
+  const [displayGuesses, setDisplayGuesses] = useState<EvaluatedGuess[][]>([]);
+  const [lieIndices, setLieIndices] = useState<Record<number, number>>({});
+  const [flaggedCells, setFlaggedCells] = useState<Record<number, number>>({});
+  const [allGreenLieRows, setAllGreenLieRows] = useState<Set<number>>(new Set());
+  const [submittedWords, setSubmittedWords] = useState<Set<string>>(new Set());
   const [currentInput, setCurrentInput] = useState("");
   const [gameStatus, setGameStatus] = useState<GameStatus>("playing");
-  const [flaggedCells, setFlaggedCells] = useState<Record<number, number>>({});
-  const [lieIndices, setLieIndices] = useState<Record<number, number>>({});
-  const [submittedWords, setSubmittedWords] = useState<Set<string>>(new Set());
-  const [allGreenLieRows, setAllGreenLieRows] = useState<Set<number>>(new Set());
   const [shownMessage, setShownMessage] = useState<ShownMessage>({ text: '' });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const saved = loadPersistedState();
+    if (saved) {
+      setEvaluatedGuesses(saved.evaluatedGuesses);
+      setDisplayGuesses(saved.displayGuesses);
+      setLieIndices(saved.lieIndices);
+      setFlaggedCells(saved.flaggedCells);
+      setAllGreenLieRows(new Set(saved.allGreenLieRows));
+      setSubmittedWords(new Set(saved.submittedWords));
+      setCurrentInput(saved.currentInput);
+      setGameStatus(saved.gameStatus);
+      setShownMessage({ text: saved?.gameStatus === 'won' ? winMessage : saved?.gameStatus === 'lost' ? lossMessage : '', type: saved?.gameStatus === 'won' ? 'win' : saved?.gameStatus === 'lost' ? 'loss' : undefined });
+    }
+    setLoading(false);
+  }, [lossMessage, winMessage]);
+
+  usePersistGameState({
+    evaluatedGuesses,
+    displayGuesses,
+    lieIndices,
+    flaggedCells,
+    allGreenLieRows,
+    submittedWords,
+    currentInput,
+    gameStatus,
+  });
 
   const clearShownMessage = useCallback(() => {
     setShownMessage({ text: '', type: null })
@@ -112,7 +141,7 @@ export function useGameState({ targetWord, allowedWords }: UseGameStateProps) {
       return;
     }
 
-    if (allowedWords.size > 0 && !allowedWords.has(currentInput)) {
+    if (allowedWords.size > 0 && !allowedWords.has(currentInput.toLowerCase())) {
       setShownMessage({ text: 'Sanaa ei löydy sanakirjasta!', type: 'warning' })
       return;
     }
@@ -153,17 +182,17 @@ export function useGameState({ targetWord, allowedWords }: UseGameStateProps) {
     if (currentInput === target) {
       setGameStatus("won");
       setShownMessage({
-        text: `Voitit! Sana on ${targetWord.toUpperCase()}.`,
+        text: winMessage,
         type: 'win',
       });
     } else if (newTrue.length >= MAX_GUESSES) {
       setGameStatus("lost");
       setShownMessage({
-        text: `Oikea sana oli ${targetWord.toUpperCase()}...`,
+        text: lossMessage,
         type: 'loss',
       });
     }
-  }, [gameStatus, targetWord, currentInput, evaluatedGuesses, displayGuesses, submittedWords, allowedWords, clearShownMessage]);
+  }, [gameStatus, targetWord, currentInput, evaluatedGuesses, displayGuesses, submittedWords, clearShownMessage, lossMessage, winMessage]);
 
   const toggleFlag = useCallback((rowIndex: number, colIndex: number) => {
     setFlaggedCells((prev) => {
@@ -204,6 +233,7 @@ export function useGameState({ targetWord, allowedWords }: UseGameStateProps) {
     lieIndices,
     allGreenLieRows,
     shownMessage,
+    loading,
     addLetter,
     deleteLetter,
     submitGuess,

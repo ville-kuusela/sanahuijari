@@ -2,16 +2,15 @@
 
 import Keyboard from "@/components/keyboard";
 import Rows from "@/components/rows";
-import { useDailyWord } from "@/hooks/useDailyWord";
-import { useAllowedWords } from "@/hooks/useAllowedWords";
 import { useGameState } from "@/hooks/useGameState";
 import { useEffect, useState } from "react";
 import { Trophy, Frown, Info } from "lucide-react";
 import HelpModal from "@/components/helpModal";
+import { possibleAnswers } from "@/constants/possibleAnswers";
+import { pickDailyWord } from "@/utils/pick-daily-word";
 
 export default function Home() {
-	const { word, status: wordStatus, error } = useDailyWord();
-	const { allowedWords } = useAllowedWords();
+	const word = pickDailyWord(possibleAnswers);
 
 	const [helpOpen, setHelpOpen] = useState<boolean>(false);
 
@@ -28,7 +27,7 @@ export default function Home() {
 		addLetter,
 		deleteLetter,
 		submitGuess,
-	} = useGameState({ targetWord: word, allowedWords });
+	} = useGameState({ targetWord: word });
 
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
@@ -45,29 +44,13 @@ export default function Home() {
 		return date.toLocaleDateString("fi-FI");
 	};
 
-	if (wordStatus === "loading") {
-		return (
-			<div className="flex items-center justify-center min-h-screen text-gray-500">
-				Ladataan...
-			</div>
-		);
-	}
-
-	if (wordStatus === "error") {
-		return (
-			<div className="flex items-center justify-center min-h-screen text-red-500">
-				Virhe: {error}
-			</div>
-		);
-	}
-
 	return (
 		<div className="flex flex-col justify-center items-center gap-3.5 sm:gap-4 p-8 min-h-screen relative max-w-4xl mx-auto">
 			<div className="absolute top-4 right-4">
 				<button
 					type="button"
 					onClick={() => setHelpOpen(true)}
-					className="p-1 flex flex-row text-sm items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500 text-black hover:text-gray-700 transition-colors"
+					className="p-1 flex flex-row text-sm rounded-md items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-gray-500 text-black hover:text-gray-700 transition-colors"
 				>
 					<Info size={18} /> Ohjeet
 				</button>
