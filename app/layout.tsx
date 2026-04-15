@@ -1,3 +1,12 @@
+import "./globals.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Sanahuijari",
+	description:
+		"Arvaatko päivän sanan, vaikka vihjeet yrittävätkin huijata sinua?",
+};
+
 export default function RootLayout({
 	children,
 }: Readonly<{
@@ -5,7 +14,11 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="fi">
-			<body>{children}</body>
+			<body className="overflow-auto">
+				<div className="bg-linear-to-bl from-emerald-50 via-white to-amber-50">
+					{children}
+				</div>
+			</body>
 		</html>
 	);
 }

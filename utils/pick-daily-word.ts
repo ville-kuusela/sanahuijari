@@ -14,7 +14,8 @@ function mulberry32(seed: number): () => number {
 function getLocalDaySeed(date: Date = new Date()): number {
   const y = date.getFullYear();
   const m = date.getMonth() + 1; // 1–12
-  const d = date.getDate();       // 1–31
+  const d = date.getDate(); // 1–31
+
   // Pack into a single integer: e.g. 2026_04_09 → 20260409
   return y * 10000 + m * 100 + d;
 }
