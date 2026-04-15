@@ -11,12 +11,12 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 	return (
 		<FocusTrap>
 			<div
-				className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+				className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 w-screen"
 				onClick={onClose}
 				onKeyDown={onClose}
 			>
 				<div
-					className="bg-white rounded-xl shadow-xl max-w-md w-full p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
+					className="bg-white rounded-xl shadow-xl max-w-md p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"
 					onClick={(e) => e.stopPropagation()}
 					onKeyDown={(e) => e.stopPropagation()}
 				>

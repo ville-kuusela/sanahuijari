@@ -47,7 +47,13 @@ export default function Home() {
 
 	return (
 		<div className="flex flex-col justify-center items-center gap-3.5 sm:gap-4 p-2 sm:p-8 pt-14 pb-8 relative max-w-4xl mx-auto">
-			{gameStatus === "won" && <ReactConfetti gravity={0.15} recycle={false} />}
+			<div className="fixed inset-0 overflow-hidden">
+				<ReactConfetti
+					gravity={0.15}
+					recycle={false}
+					run={gameStatus === "won"}
+				/>
+			</div>
 
 			<div className="absolute top-4 right-4">
 				<button

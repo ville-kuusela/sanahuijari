@@ -40,7 +40,7 @@ export default function Keyboard({
 			{ROWS.map((row) => (
 				<div
 					key={row.toString()}
-					className="flex flex-row items-center justify-between w-full sm:w-fit px-2 gap-1.5 sm:gap-1.5 min-w-xs"
+					className="flex flex-row items-center justify-between w-full sm:w-fit px-2 gap-1.5 sm:gap-1.5"
 				>
 					{row.map((key) => {
 						const isWide = key === "Arvaa" || key === "Poista";
