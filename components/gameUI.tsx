@@ -57,7 +57,7 @@ export default function GameUI({
 	return (
 		<>
 			{gameStatus === "won" && (
-				<div className="fixed inset-0 overflow-hidden pointer-events-none">
+				<div className="fixed inset-0 overflow-hidden pointer-events-none z-99">
 					<ReactConfetti
 						gravity={0.15}
 						recycle={false}
