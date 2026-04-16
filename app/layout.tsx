@@ -17,9 +17,8 @@ export default function RootLayout({
 		<html lang="fi">
 			<Analytics />
 			<body className="overflow-auto">
-				<div className="bg-linear-to-bl from-emerald-50 via-white to-amber-50 min-h-screen">
-					{children}
-				</div>
+				<div className="fixed inset-0 bg-linear-to-bl from-emerald-50 via-white to-amber-50" />
+				{children}
 			</body>
 		</html>
 	);
