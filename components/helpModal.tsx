@@ -65,8 +65,9 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 					</p>
 
 					<p>
-						Sanahuijarin sana vaihtuu kerran päivässä, joten yritä keksiä päivän
-						sana joka päivä!
+						Päivän sana vaihtuu joka päivä, ja se on sama kaikille pelaajille!
+						Kokeile myös loputonta tilaa, jossa voit arvuutella satunnaisia
+						sanoja loputtomasti.
 					</p>
 
 					<button

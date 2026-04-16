@@ -57,12 +57,14 @@ export default function GameUI({
 	return (
 		<>
 			{gameStatus === "won" && (
-				<ReactConfetti
-					gravity={0.15}
-					recycle={false}
-					height={height}
-					width={width}
-				/>
+				<div className="fixed inset-0 overflow-hidden pointer-events-none">
+					<ReactConfetti
+						gravity={0.15}
+						recycle={false}
+						height={height}
+						width={width}
+					/>
+				</div>
 			)}
 
 			<Rows

@@ -88,7 +88,7 @@ export default function Rows({
 						})}
 
 						{allGreenLieRows.has(row) && (
-							<div className="absolute w-full flex items-end justify-end">
+							<div className="absolute w-full flex items-end justify-end pointer-events-none">
 								<span className="text-sm ml-1 relative left-15">Melkein!</span>
 							</div>
 						)}
