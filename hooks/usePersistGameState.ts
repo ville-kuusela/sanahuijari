@@ -42,10 +42,12 @@ interface SaveArgs {
   submittedWords: Set<string>;
   currentInput: string;
   gameStatus: GameStatus;
+  enabled?: boolean;
 }
 
 export function usePersistGameState(args: SaveArgs) {
   useEffect(() => {
+    if (!args.enabled) return;
     try {
       const payload: PersistedState = {
         date: today(),
@@ -55,7 +57,7 @@ export function usePersistGameState(args: SaveArgs) {
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // Silently ignore storage errors (e.g. private browsing quota)
+      //
     }
   });
 }

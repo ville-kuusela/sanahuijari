@@ -54,14 +54,15 @@ export default function Rows({
 
 							return (
 								<div key={cell} className="relative">
-									<button
-										type="button"
-										title={`Kirjainruutu (${letter || "tyhjä"})`}
-										tabIndex={evaluated ? undefined : -1}
+									<div
 										// Only guessed rows are clickable
 										onClick={
 											evaluated && !gameOver
-												? () => onToggleFlag(row, cell)
+												? () => {
+														onToggleFlag(row, cell);
+														// Blur the button so that (physical) keyboard keys work again.
+														(document.activeElement as HTMLElement)?.blur();
+													}
 												: undefined
 										}
 										className={cn(
@@ -81,7 +82,7 @@ export default function Rows({
 												/>
 											</span>
 										)}
-									</button>
+									</div>
 								</div>
 							);
 						})}

@@ -64,6 +64,7 @@ function applyLie(evaluated: EvaluatedGuess[]): { display: EvaluatedGuess[]; lie
 
 interface UseGameStateProps {
   targetWord: string;
+  persist?: boolean;
 };
 
 interface ShownMessage {
@@ -71,7 +72,7 @@ interface ShownMessage {
   type?: 'win' | 'loss' | 'warning' | null;
 }
 
-export function useGameState({ targetWord }: UseGameStateProps) {
+export function useGameState({ targetWord, persist }: UseGameStateProps) {
   const winMessage = `Voitit! Sana on ${targetWord.toUpperCase()}.`;
   const lossMessage = `Oikea sana oli ${targetWord.toUpperCase()}...`;
 
@@ -87,20 +88,25 @@ export function useGameState({ targetWord }: UseGameStateProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const saved = loadPersistedState();
-    if (saved) {
-      setEvaluatedGuesses(saved.evaluatedGuesses);
-      setDisplayGuesses(saved.displayGuesses);
-      setLieIndices(saved.lieIndices);
-      setFlaggedCells(saved.flaggedCells);
-      setAllGreenLieRows(new Set(saved.allGreenLieRows));
-      setSubmittedWords(new Set(saved.submittedWords));
-      setCurrentInput(saved.currentInput);
-      setGameStatus(saved.gameStatus);
-      setShownMessage({ text: saved?.gameStatus === 'won' ? winMessage : saved?.gameStatus === 'lost' ? lossMessage : '', type: saved?.gameStatus === 'won' ? 'win' : saved?.gameStatus === 'lost' ? 'loss' : undefined });
+    if (persist) {                    // 👈 don't touch localStorage in endless mode
+      const saved = loadPersistedState();
+      if (saved) {
+        setEvaluatedGuesses(saved.evaluatedGuesses);
+        setDisplayGuesses(saved.displayGuesses);
+        setLieIndices(saved.lieIndices);
+        setFlaggedCells(saved.flaggedCells);
+        setAllGreenLieRows(new Set(saved.allGreenLieRows));
+        setSubmittedWords(new Set(saved.submittedWords));
+        setCurrentInput(saved.currentInput);
+        setGameStatus(saved.gameStatus);
+        setShownMessage({
+          text: saved.gameStatus === "won" ? winMessage : saved.gameStatus === "lost" ? lossMessage : "",
+          type: saved.gameStatus === "won" ? "win" : saved.gameStatus === "lost" ? "loss" : null,
+        });
+      }
     }
     setLoading(false);
-  }, [lossMessage, winMessage]);
+  }, [lossMessage, winMessage, persist]);
 
   usePersistGameState({
     evaluatedGuesses,
@@ -111,6 +117,7 @@ export function useGameState({ targetWord }: UseGameStateProps) {
     submittedWords,
     currentInput,
     gameStatus,
+    enabled: persist && !loading,
   });
 
   const clearShownMessage = useCallback(() => {
