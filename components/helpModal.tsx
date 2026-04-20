@@ -53,21 +53,21 @@ export default function HelpModal({ onClose }: HelpModalProps) {
 					</div>
 
 					<p>
-						Mutta varo! Jokaisella rivillä on{" "}
-						<strong>yksi ruutu, jonka väri valehtelee</strong>. Yritä päätellä
-						mitkä ruudut ovat valheellisia keksiäksesi sanan.
+						Mutta varo! Jokaisessa veikkauksessa on{" "}
+						<strong>yksi kirjain, jonka väri valehtelee</strong>. Yritä päätellä
+						mitkä kirjaimet ovat valheellisia keksiäksesi sanan.
 					</p>
 
 					<p>
-						Jos epäilet tiettyä ruutua valheelliseksi, voit asettaa siihen lipun
+						Jos epäilet tiettyä kirjainta valheelliseksi, voit asettaa siihen lipun
 						(🏴) klikkaamalla. Liput auttavat sinua havainnoillistamaan
 						epäilemiäsi valheita.
 					</p>
 
 					<p>
-						Päivän sana vaihtuu joka päivä, ja se on sama kaikille pelaajille!
+						Päivän sana vaihtuu joka päivä, ja se on sama kaikille pelaajille.
 						Kokeile myös loputonta tilaa, jossa voit arvuutella satunnaisia
-						sanoja loputtomasti.
+						sanoja loputtomasti!
 					</p>
 
 					<button
