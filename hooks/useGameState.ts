@@ -88,7 +88,7 @@ export function useGameState({ targetWord, persist }: UseGameStateProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (persist) {                    // 👈 don't touch localStorage in endless mode
+    if (persist) {
       const saved = loadPersistedState();
       if (saved) {
         setEvaluatedGuesses(saved.evaluatedGuesses);
