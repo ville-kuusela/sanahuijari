@@ -1,5 +1,5 @@
 import { MAX_GUESSES, WORD_LENGTH } from "@/constants";
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { loadPersistedState, usePersistGameState } from "./usePersistGameState";
 import { allowedWords } from "@/constants/allowedWords";
 
@@ -214,23 +214,31 @@ export function useGameState({ targetWord, persist }: UseGameStateProps) {
   }, []);
 
   // Keyboard colours come from display guesses so the lie is consistent everywhere
-  const letterStatuses = displayGuesses
-    .flatMap((row, rowIndex) =>
-      row.map((cell, colIndex) => ({ ...cell, rowIndex, colIndex }))
-    )
-    .filter(({ rowIndex, colIndex }) => flaggedCells[rowIndex] !== colIndex)
-    .reduce<Record<string, LetterStatus>>((acc, { letter, status }) => {
-      const prev = acc[letter];
-      if (
-        !prev ||
-        status === "correct" ||
-        (status === "present" && prev === "absent")
-      ) {
-        acc[letter] = status;
-      }
-      return acc;
-    }, {});
+  const letterStatuses = useMemo(() => {
+    const result: Record<string, LetterStatus> = {};
 
+    displayGuesses.forEach((row, rowIndex) => {
+      const flaggedCol = flaggedCells[rowIndex];
+      const flaggedLetter =
+        flaggedCol !== undefined ? row[flaggedCol]?.letter : undefined;
+
+      row.forEach((cell, colIndex) => {
+        if (colIndex === flaggedCol) return;
+        if (cell.letter === flaggedLetter && cell.status === "absent") return;
+
+        const prev = result[cell.letter];
+        if (
+          !prev ||
+          cell.status === "correct" ||
+          (cell.status === "present" && prev === "absent")
+        ) {
+          result[cell.letter] = cell.status;
+        }
+      });
+    });
+
+    return result;
+  }, [displayGuesses, flaggedCells]);
   return {
     displayGuesses,
     currentInput,
