@@ -33,6 +33,9 @@ export default function Home() {
 
 	const handleToggleMode = () => {
 		setIsEndless((prev) => !prev);
+		if (isEndless) {
+			handleNewGame();
+		}
 		(document.activeElement as HTMLElement)?.blur();
 	};
 
